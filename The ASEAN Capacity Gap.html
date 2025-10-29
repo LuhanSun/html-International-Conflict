@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASEAN Capacity Gap Analysis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /*
+         * AESTHETIC STYLE (V2 - High Contrast)
+         * Theme: Modern, "Exquisite" Dark Geopolitical
+         * Colors:
+         * - Background: #0a192f (Deep Navy)
+         * - Container/Card: #112240 (Lighter Navy)
+         * - Primary Text (Bright): #ccd6f6 (Light Slate)
+         * - Headings (Brighter): #e6f1ff (Lighter Slate/White)
+         * - Accent/Highlight: #64ffda (Bright Mint)
+         * Fonts:
+         * - Headings: 'Playfair Display', serif
+         * - Body: 'Roboto', sans-serif
+        */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #0a192f;
+            color: #ccd6f6; 
+            line-height: 1.7; 
+            padding: 2rem;
+            font-weight: 300;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* --- Main Header --- */
+        h1 {
+            font-family: 'Playfair+Display', serif;
+            color: #64ffda; /* Mint accent */
+            font-size: 3rem; 
+            text-align: center;
+            margin-bottom: 2.5rem; 
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #112240;
+            line-height: 1.3; 
+        }
+
+        /* --- Interactive Tab Navigation --- */
+        .actor-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem; 
+            gap: 12px;
+        }
+
+        .nav-btn {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            background: none;
+            border: 2px solid #64ffda;
+            color: #64ffda;
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .nav-btn:hover {
+            background-color: rgba(100, 255, 218, 0.1); /* Slight mint glow */
+        }
+
+        .nav-btn.active {
+            background-color: #64ffda;
+            color: #0a192f; /* Dark text on active */
+        }
+
+        /* --- Actor Content Cards --- */
+        .actor-content {
+            position: relative;
+        }
+
+        .actor-card {
+            display: none; /* Hidden by default */
+            background-color: #112240; /* Lighter navy card */
+            border-radius: 8px;
+            padding: 2.5rem;
+            border: 1px solid #233554; /* Subtle border */
+            box-shadow: 0 10px 30px -15px rgba(2, 12, 27, 0.7);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .actor-card.active {
+            display: block; /* Show active card */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .actor-card h2 {
+            font-family: 'Playfair Display', serif;
+            color: #64ffda;
+            font-size: 2.4rem; 
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #233554;
+        }
+
+        /* --- Card Content Sections --- */
+        .card-section {
+            margin-bottom: 1.75rem;
+        }
+
+        /* Remove bottom margin for the last section in a card */
+        .card-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .card-section h3 {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 700;
+            color: #e6f1ff; 
+            font-size: 1.4rem; 
+            margin-bottom: 0.75rem;
+        }
+
+        .card-section p {
+            color: #ccd6f6;
+            font-size: 1.1rem;
+        }
+        
+        /* Add spacing between paragraphs */
+        .card-section p + p {
+            margin-top: 0.75rem; 
+        }
+
+        .card-section strong {
+            font-weight: 700;
+            color: #64ffda; /* Accent color for key info */
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+            h1 {
+                font-size: 2.2rem; /* Adjusted title size */
+            }
+            .actor-nav {
+                flex-direction: column;
+            }
+            .nav-btn {
+                width: 100%;
+                font-size: 0.9rem; /* Adjust button text */
+            }
+            .actor-card {
+                padding: 1.5rem;
+            }
+            .actor-card h2 {
+                font-size: 2rem; 
+            }
+            .card-section h3 {
+                font-size: 1.2rem; 
+            }
+            .card-section p {
+                font-size: 1.05rem; 
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <h1>The ASEAN Capacity Gap</h1>
+
+        <nav class="actor-nav">
+            <button class="nav-btn active" data-actor="mismatch">The Fundamental Mismatch</button>
+            <button class="nav-btn" data-actor="evidence">Current Evidence (2024-2025)</button>
+            <button class="nav-btn" data-actor="bottom-line">The Bottom Line</button>
+        </nav>
+
+        <main class="actor-content">
+
+            <div id="mismatch" class="actor-card active">
+                <h2>The Fundamental Mismatch</h2>
+                <div class="card-section">
+                    <h3>What the Conflict Requires:</h3>
+                    <p><strong>Hard Power:</strong> Military deterrence, operational crisis management, enforcement capacity</p>
+                    <p><strong>Hard Law:</strong> Ability to implement/enforce international legal rulings</p>
+                    <p><strong>Security Coordination:</strong> Real-time incident response, binding conflict prevention mechanisms</p>
+                </div>
+                <div class="card-section">
+                    <h3>What ASEAN Actually Has:</h3>
+                    <p><strong>Soft Power Only:</strong> Diplomatic convening, dialogue facilitation, norm-setting</p>
+                    <p><strong>No Enforcement:</strong> Cannot compel member states or external actors to act</p>
+                    <p><strong>Consensus Paralysis:</strong> Single veto by China-aligned states blocks collective action</p>
+                    <p><strong>Minimal Resources:</strong> $20M annual budget vs. billions in member defense spending</p>
+                </div>
+            </div>
+
+            <div id="evidence" class="actor-card">
+                <h2>Current Evidence (2024-2025)</h2>
+                <div class="card-section">
+                    <h3>1. Institutional Paralysis</h3>
+                    <p><strong>July 2024:</strong> Cambodia & Laos blocked ASEAN statement referencing June 17 violent incident where Filipino sailor lost thumb</p>
+                    <p><strong>October 2025:</strong> Code of Conduct negotiations remain stalled after 23 years (DOC signed 2002)</p>
+                    <p><strong>Pattern:</strong> ASEAN statements arrive weeks late, lack specificity, never name China</p>
+                </div>
+                <div class="card-section">
+                    <h3>2. Bypass by Member States</h3>
+                    <p><strong>Philippines 2024-2025:</strong> Expanded U.S. EDCA sites from 5 to 9</p>
+                    <p>Established Task Force Ayungin (U.S.-PH coordination)</p>
+                    <p>Deepened security ties with Japan, Australia over ASEAN mechanisms</p>
+                    <p><strong>Bilateral over Multilateral:</strong> PH conducts more joint patrols with external partners than through ASEAN frameworks</p>
+                </div>
+                <div class="card-section">
+                    <h3>3. Ineffective Diplomatic Tools</h3>
+                    <p><strong>Provisional Arrangement (July 2024):</strong> Negotiated bilaterally between China-Philippines, not through ASEAN</p>
+                    <p><strong>BCM (Bilateral Consultation Mechanism):</strong> 10 meetings by January 2025, yet August 2025 saw worst escalation in year</p>
+                    <p><strong>ASEAN Maritime Forum:</strong> Cannot discuss operational incidents, limited to "functional cooperation"</p>
+                </div>
+                <div class="card-section">
+                    <h3>4. External Actors Fill the Vacuum</h3>
+                    <p><strong>U.S.:</strong> Established operational task force, conducts FONOPs, provides real-time intelligence</p>
+                    <p><strong>Japan:</strong> Capacity building with Philippine Coast Guard, joint patrols, public condemnation</p>
+                    <p><strong>Australia (Aug 2025):</strong> Defense Minister publicly condemned China during joint exercises with Philippines</p>
+                    <p><strong>Contrast:</strong> These statements are specific, timely, and consequential—ASEAN's are not</p>
+                </div>
+                <div class="card-section">
+                    <h3>5. The Trade-Security Paradox</h3>
+                    <p><strong>Economic ties growing:</strong> PH-China bilateral trade increased in 2024-2025</p>
+                    <p><strong>Security tensions escalating:</strong> Most violent incidents occurred during same period</p>
+                    <p><strong>ASEAN's economic leverage fails:</strong> Economic interdependence does NOT constrain China's coercive behavior</p>
+                </div>
+            </div>
+
+            <div id="bottom-line" class="actor-card">
+                <h2>The Bottom Line</h2>
+                <div class="card-section">
+                    <h3>Structural Reality:</h3>
+                    <p>ASEAN designed its toolkit for diplomatic consensus-building, not security crisis management. The Second Thomas Shoal conflict operates at the hard power/hard law level where ASEAN has no operational capacity.</p>
+                </div>
+                <div class="card-section">
+                    <h3>Consequence:</h3>
+                    <p>Philippines doesn't bypass ASEAN by choice—it turns to external partners because ASEAN cannot address its core security needs (protection from coercion, alliance credibility, operational safety).</p>
+                </div>
+                <div class="card-section">
+                    <h3>The Erosion:</h3>
+                    <p>ASEAN Centrality is being hollowed out from within as member states pursue "ASEAN plus" arrangements (ASEAN + U.S., ASEAN + Japan, etc.) where the "plus" does the actual security work.</p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navButtons = document.querySelectorAll('.nav-btn');
+            const actorCards = document.querySelectorAll('.actor-card');
+
+            navButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Get the target ID from the 'data-actor' attribute
+                    const targetId = button.getAttribute('data-actor');
+
+                    // 1. Remove 'active' from all buttons and cards
+                    navButtons.forEach(btn => btn.classList.remove('active'));
+                    actorCards.forEach(card => card.classList.remove('active'));
+
+                    // 2. Add 'active' to the clicked button and the corresponding card
+                    button.classList.add('active');
+                    document.getElementById(targetId).classList.add('active');
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

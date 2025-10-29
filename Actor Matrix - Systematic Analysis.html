@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actor Matrix Analysis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /*
+         * AESTHETIC STYLE (V2 - High Contrast)
+         * Theme: Modern, "Exquisite" Dark Geopolitical
+         * Colors:
+         * - Background: #0a192f (Deep Navy)
+         * - Container/Card: #112240 (Lighter Navy)
+         * - Primary Text (Bright): #ccd6f6 (Light Slate)
+         * - Headings (Brighter): #e6f1ff (Lighter Slate/White)
+         * - Accent/Highlight: #64ffda (Bright Mint)
+         * Fonts:
+         * - Headings: 'Playfair Display', serif
+         * - Body: 'Roboto', sans-serif
+        */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #0a192f;
+            /* UPDATED: Default color is brighter for better readability */
+            color: #ccd6f6; 
+            line-height: 1.7; /* UPDATED: Increased line height */
+            padding: 2rem;
+            font-weight: 300;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* --- Main Header --- */
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: #64ffda; /* Mint accent */
+            /* UPDATED: Larger font size */
+            font-size: 3rem; 
+            text-align: center;
+            margin-bottom: 2.5rem; /* Increased margin */
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #112240;
+        }
+
+        /* --- Interactive Tab Navigation --- */
+        .actor-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem; /* Increased margin */
+            gap: 12px;
+        }
+
+        .nav-btn {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            background: none;
+            border: 2px solid #64ffda;
+            color: #64ffda;
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .nav-btn:hover {
+            background-color: rgba(100, 255, 218, 0.1); /* Slight mint glow */
+        }
+
+        .nav-btn.active {
+            background-color: #64ffda;
+            color: #0a192f; /* Dark text on active */
+        }
+
+        /* --- Actor Content Cards --- */
+        .actor-content {
+            position: relative;
+        }
+
+        .actor-card {
+            display: none; /* Hidden by default */
+            background-color: #112240; /* Lighter navy card */
+            border-radius: 8px;
+            padding: 2.5rem;
+            border: 1px solid #233554; /* Subtle border */
+            box-shadow: 0 10px 30px -15px rgba(2, 12, 27, 0.7);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .actor-card.active {
+            display: block; /* Show active card */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .actor-card h2 {
+            font-family: 'Playfair Display', serif;
+            color: #64ffda;
+            /* UPDATED: Larger font size */
+            font-size: 2.4rem; 
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #233554;
+        }
+
+        /* --- Card Content Sections --- */
+        .card-section {
+            margin-bottom: 1.75rem;
+        }
+
+        .card-section h3 {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 700;
+            /* UPDATED: Brighter color for high contrast */
+            color: #e6f1ff; 
+            /* UPDATED: Larger font size */
+            font-size: 1.4rem; 
+            margin-bottom: 0.75rem;
+        }
+
+        .card-section p {
+            /* UPDATED: Brighter color and larger size for body text */
+            color: #ccd6f6;
+            font-size: 1.1rem;
+        }
+        
+        .card-section p + p {
+            margin-top: 0.5rem; 
+        }
+
+        .card-section strong {
+            font-weight: 700;
+            /* UPDATED: Changed to accent color for key info */
+            color: #64ffda; 
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+            h1 {
+                font-size: 2.2rem;
+            }
+            .actor-nav {
+                flex-direction: column;
+            }
+            .nav-btn {
+                width: 100%;
+            }
+            .actor-card {
+                padding: 1.5rem;
+            }
+            .actor-card h2 {
+                font-size: 2rem; /* Adjusted for responsive */
+            }
+            .card-section h3 {
+                font-size: 1.2rem; /* Adjusted for responsive */
+            }
+            .card-section p {
+                font-size: 1.05rem; /* Adjusted for responsive */
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <h1>Actor Matrix Analysis</h1>
+
+        <nav class="actor-nav">
+            <button class="nav-btn active" data-actor="philippines">Philippines</button>
+            <button class="nav-btn" data-actor="china">China</button>
+            <button class="nav-btn" data-actor="usa">United States</button>
+            <button class="nav-btn" data-actor="japan">Japan</button>
+            <button class="nav-btn" data-actor="australia">Australia</button>
+            <button class="nav-btn" data-actor="asean">ASEAN</button>
+        </nav>
+
+        <main class="actor-content">
+
+            <div id="philippines" class="actor-card active">
+                <h2>Philippines</h2>
+                <div class="card-section">
+                    <h3>Role & Strategic Stance</h3>
+                    <p>Defensive / Transparency: Seeks to preserve the status quo via international law and public exposure of Chinese actions.</p>
+                </div>
+                <div class="card-section">
+                    <h3>Core Motivations (Interests/Needs)</h3>
+                    <p><strong>Needs:</strong> Sovereign Security, National Identity.</p>
+                    <p><strong>Interests:</strong> Resource rights, alliance credibility, upholding UNCLOS.</p>
+                </div>
+                <div class="card-section">
+                    <h3>Key Capabilities & Limitations</h3>
+                    <p><strong>Capabilities:</strong> 2016 Arbitral Award, U.S. Alliance (MDT/EDCA), strategic location.</p>
+                    <p><strong>Limitations:</strong> Vastly outmatched naval/CG assets.</p>
+                </div>
+                <div class="card-section">
+                    <h3>Interplay & Impact on Conflict Dynamics</h3>
+                    <p>Its transparency strategy creates an escalatory feedback loop, while its reliance on the U.S. alliance fuels the security dilemma.</p>
+                </div>
+            </div>
+
+            <div id="china" class="actor-card">
+                <h2>China</h2>
+                <div class="card-section">
+                    <h3>Role & Strategic Stance</h3>
+                    <p>Coercive / Gray-Zone: Seeks to alter the status quo via sustained, sub-conflict pressure to achieve <em>de facto</em> control.</p>
+                </div>
+                <div class="card-section">
+                    <h3>Core Motivations (Interests/Needs)</h3>
+                    <p><strong>Needs:</strong> Homeland Security, Regime Legitimacy.</p>
+                    <p><strong>Interests:</strong> Regional primacy, strategic buffer, setting precedents.</p>
+                </div>
+                <div class="card-section">
+                    <h3>Key Capabilities & Limitations</h3>
+                    <p><strong>Capabilities:</strong> Overwhelming Naval/CG/Militia forces, economic leverage, domestic legal justification (CCG Law).</p>
+                    <p><strong>Limitations:</strong> Risk of triggering U.S. intervention.</p>
+                </div>
+                <div class="card-section">
+                    <h3>Interplay & Impact on Conflict Dynamics</h3>
+                    <p>Its calibrated coercion systematically raises the risk of miscalculation. Its actions directly challenge the rules-based order and ASEAN's relevance.</p>
+                </div>
+            </div>
+
+            <div id="usa" class="actor-card">
+                <h2>United States</h2>
+                <div class="card-section">
+                    <h3>Role & Strategic Stance</h3>
+                    <p>Deterrent / Alliance Anchor: Seeks to prevent armed conflict and uphold alliance commitments and freedom of navigation.</p>
+                </div>
+                <div class="card-section">
+                    <h3>Core Motivations (Interests/Needs)</h3>
+                    <p><strong>Interests:</strong> Alliance credibility, freedom of navigation, rules-based order.</p>
+                    <p><strong>Needs:</strong> Maintaining its role as the primary regional security guarantor.</p>
+                </div>
+                <div class="card-section">
+                    <h3>Key Capabilities & Limitations</h3>
+                    <p><strong>Capabilities:</strong> Unmatched naval power projection, global alliance network, EDCA sites.</p>
+                    <p><strong>Limitations:</strong> Risk of entrapment in a regional conflict; credibility is constantly tested.</p>
+                </div>
+                <div class="card-section">
+                    <h3>Interplay & Impact on Conflict Dynamics</h3>
+                    <p>Provides the essential backstop that allows the Philippines to resist. Its presence is the central variable in China's escalation calculus and the core driver of the security dilemma.</p>
+                </div>
+            </div>
+
+            <div id="japan" class="actor-card">
+                <h2>Japan</h2>
+                <div class="card-section">
+                    <h3>Role & Strategic Stance</h3>
+                    <p>Supportive / Deterrent: Seeks to secure SLOCs and reinforce the rules-based order by bolstering the Philippines' capacity.</p>
+                </div>
+                <div classs="card-section">
+                    <h3>Core Motivations (Interests/Needs)</h3>
+                    <p><strong>Interests:</strong> Secure SLOCs, rules-based order, checking Chinese expansionism.</p>
+                    <p><strong>Needs:</strong> Economic security.</p>
+                </div>
+                <div class="card-section">
+                    <h3>Key Capabilities & Limitations</h3>
+                    <p><strong>Capabilities:</strong> Advanced Maritime Self-Defense Force, deepening security ties with PH (RAA).</p>
+                    <p><strong>Limitations:</strong> Constitutional constraints on offensive military action.</p>
+                </div>
+                <div class="card-section">
+                    <h3>Interplay & Impact on Conflict Dynamics</h3>
+                    <p>Strengthens the "minilateral" deterrent coalition, adding another layer of complexity for China and demonstrating a broader, unified front among U.S. allies.</p>
+                </div>
+            </div>
+
+            <div id="australia" class="actor-card">
+                <h2>Australia</h2>
+                <div class="card-section">
+                    <h3>Role & Strategic Stance</h3>
+                    <p>Supportive / Deterrent: Seeks to maintain regional stability and uphold international law through security cooperation.</p>
+                </div>
+                <div class="card-section">
+                    <h3>Core Motivations (Interests/Needs)</h3>
+                    <p><strong>Interests:</strong> Regional stability, secure SLOCs, rules-based order.</p>
+                    <p><strong>Needs:</strong> Regional security.</p>
+                </div>
+                <div class="card-section">
+                    <h3>Key Capabilities & Limitations</h3>
+                    <p><strong>Capabilities:</strong> Capable Navy, strong security partnership with PH, high interoperability with U.S. forces.</p>
+                    <p><strong>Limitations:</strong> Geographic distance, finite resources.</p>
+                </div>
+                <div class="card-section">
+                    <h3>Interplay & Impact on Conflict Dynamics</h3>
+                    <p>Similar to Japan, its participation in joint patrols and exercises signals a collective resolve beyond just the U.S., increasing the political cost of Chinese aggression.</p>
+                </div>
+            </div>
+
+            <div id="asean" class="actor-card">
+                <h2>ASEAN</h2>
+                <div class="card-section">
+                    <h3>Role & Strategic Stance</h3>
+                    <p>Mediator (Intent) / Ineffective (Practice): Seeks to maintain its central role in managing regional security through dialogue and diplomacy.</p>
+                </div>
+                <div class="card-section">
+                    <h3>Core Motivations (Interests/Needs)</h3>
+                    <p><strong>Interests:</strong> Regional stability, ASEAN Centrality.</p>
+                    <p><strong>Needs:</strong> Institutional relevance and credibility.</p>
+                </div>
+                <div class="card-section">
+                    <h3>Key Capabilities & Limitations</h3>
+                    <p><strong>Capabilities:</strong> Unparalleled convening power (ARF, ADMM+).</p>
+                    <p><strong>Limitations:</strong> Consensus-based paralysis, lack of enforcement, internal divisions due to Chinese influence.</p>
+                </div>
+                <div class="card-section">
+                    <h3>Interplay & Impact on Conflict Dynamics</h3>
+                    <p>Its institutional inability to address hard security needs forces the Philippines to seek security elsewhere, leading to the erosion of ASEAN Centrality and its marginalization in the conflict.</p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navButtons = document.querySelectorAll('.nav-btn');
+            const actorCards = document.querySelectorAll('.actor-card');
+
+            navButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const targetActor = button.getAttribute('data-actor');
+
+                    // 1. Remove 'active' from all buttons and cards
+                    navButtons.forEach(btn => btn.classList.remove('active'));
+                    actorCards.forEach(card => card.classList.remove('active'));
+
+                    // 2. Add 'active' to the clicked button and the corresponding card
+                    button.classList.add('active');
+                    document.getElementById(targetActor).classList.add('active');
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
